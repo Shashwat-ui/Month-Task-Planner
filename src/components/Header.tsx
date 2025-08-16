@@ -1,5 +1,5 @@
-import React from 'react';
-import { format, addMonths } from 'date-fns';
+
+import { format} from 'date-fns';
 
 type Props = {
   refDate: Date;

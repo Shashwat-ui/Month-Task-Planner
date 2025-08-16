@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import  { useMemo, useRef, useState } from 'react';
 import { DndContext, type DragEndEvent, DragOverlay } from '@dnd-kit/core';
 import { addDays, isAfter, isBefore, parseISO } from 'date-fns';
 import DayCell from './DayCell';
@@ -91,8 +91,14 @@ export default function MonthGrid({ refDate }: Props) {
     const data = e.active?.data?.current as { task: Task } | undefined;
     if (!id || !data) return;
     // Compute drop day by using pointer coordinates vs grid cells
-    const pointerX = e.delta.x + (e.activatorEvent as PointerEvent | MouseEvent | unknown)?.clientX || 0;
-    const pointerY = e.delta.y + (e.activatorEvent as PointerEvent | MouseEvent | unknown)?.clientY || 0;
+    let clientX = 0, clientY = 0;
+    const event = e.activatorEvent;
+    if (event && typeof event === 'object' && 'clientX' in event && 'clientY' in event) {
+      clientX = (event as MouseEvent).clientX;
+      clientY = (event as MouseEvent).clientY;
+    }
+    const pointerX = e.delta.x + clientX;
+    const pointerY = e.delta.y + clientY;
     const grid = gridRef.current;
     if (!grid) return;
 
